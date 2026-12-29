@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BabelBots: watch robots invent a language</title>
+<meta name="description" content="Four robots start with no language. In your browser, they invent one, with a grammar.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div><h1>Babel<span>Bots</span></h1><p>Four robots. Zero words. Watch them invent a language.</p></div>
+  <nav>
+    <button id="learn" class="primary">▶ Let them talk</button>
+    <label>Speed <select id="speed"><option value="300">slow</option><option value="1500" selected>normal</option><option value="8000">turbo</option></select></label>
+    <button id="baby">👶 Newborn</button>
+    <button id="reset">🌍 New tribe</button>
+    <button id="sound">🔈 Sound off</button>
+  </nav>
+</header>
+<main>
+  <section class="card world">
+    <canvas id="world" width="900" height="560" aria-label="The island where the robots live"></canvas>
+    <p id="story">The speaker sees where the fruit is. The listener does not. They have only two syllables.</p>
+  </section>
+  <aside>
+    <section class="card stats">
+      <div><b id="games">0</b><span>games played</span></div>
+      <div><b id="acc">0%</b><span>understanding</span></div>
+      <div><b id="held">0%</b><span>never-heard words</span></div>
+      <canvas id="chart" width="520" height="190" aria-label="Learning curve"></canvas>
+    </section>
+    <section class="card">
+      <h2>Grammar detector</h2>
+      <div id="grammar" class="grammar"></div>
+    </section>
+    <section class="card">
+      <h2>Speak their language</h2>
+      <p class="hint">Pick two syllables. A robot will go where it thinks you mean.</p>
+      <div class="speak"><select id="s0" aria-label="First syllable"></select><select id="s1" aria-label="Second syllable"></select><button id="say">Say it</button></div>
+      <p id="heard" class="hint"></p>
+    </section>
+  </aside>
+  <section class="card wide">
+    <h2>Their dictionary <small>written by nobody. <i>★ = a combination they never practised</i></small></h2>
+    <div class="scroll"><table id="dict"></table></div>
+  </section>
+  <section class="card wide how">
+    <h2>How it works</h2>
+    <ol>
+      <li><b>No dictionary.</b> At birth every syllable is random noise.</li>
+      <li><b>One game.</b> A speaker sees a fruit and its place, and says two syllables. A listener walks and picks.</li>
+      <li><b>Only feedback.</b> The only feedback is whether the fruit was right and whether the place was right. Right choices become more likely, wrong ones less. That is reinforcement learning.</li>
+      <li><b>The exam.</b> Five combinations are never practised. If the robots still understand them, they learned a grammar, not a list.</li>
+    </ol>
+  </section>
+</main>
+<footer>Built by Mostafa Alshikh Ali. Runs entirely in your browser. No server, no API, no libraries.</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
